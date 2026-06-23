@@ -1,6 +1,5 @@
 import { create } from "zustand";
 import { setSetting } from "@/services/db/settings";
-import type { ColorThemeId } from "@/constants/themes";
 
 type Theme = "light" | "dark" | "system";
 type ReadingPanePosition = "right" | "bottom" | "hidden";
@@ -27,7 +26,8 @@ interface UIState {
   defaultReplyMode: DefaultReplyMode;
   markAsReadBehavior: MarkAsReadBehavior;
   fontScale: FontScale;
-  colorTheme: ColorThemeId;
+  /** Built-in theme id or an installed theme-pack id. */
+  colorTheme: string;
   sendAndArchive: boolean;
   inboxViewMode: InboxViewMode;
   taskSidebarVisible: boolean;
@@ -48,7 +48,7 @@ interface UIState {
   setDefaultReplyMode: (mode: DefaultReplyMode) => void;
   setMarkAsReadBehavior: (behavior: MarkAsReadBehavior) => void;
   setFontScale: (scale: FontScale) => void;
-  setColorTheme: (theme: ColorThemeId) => void;
+  setColorTheme: (theme: string) => void;
   setSendAndArchive: (enabled: boolean) => void;
   setInboxViewMode: (mode: InboxViewMode) => void;
   toggleTaskSidebar: () => void;

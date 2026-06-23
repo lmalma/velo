@@ -1,0 +1,21 @@
+{
+  "id": "ocean",
+  "name": "Ocean",
+  "author": "Velo example",
+  "version": "1.0.0",
+  "swatch": "#0077b6",
+  "light": {
+    "accent": "#0077b6",
+    "accentHover": "#023e8a",
+    "accentLight": "#caf0f8",
+    "bgSelected": "rgba(202, 240, 248, 0.65)",
+    "sidebarActive": "#0077b6"
+  },
+  "dark": {
+    "accent": "#48cae4",
+    "accentHover": "#00b4d8",
+    "accentLight": "#03045e",
+    "bgSelected": "rgba(3, 4, 94, 0.55)",
+    "sidebarActive": "#48cae4"
+  }
+}

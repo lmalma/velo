@@ -8,7 +8,7 @@ export type ColorThemeId =
   | "orange"
   | "slate";
 
-interface ThemeColors {
+export interface ColorThemeColors {
   accent: string;
   accentHover: string;
   accentLight: string;
@@ -16,8 +16,12 @@ interface ThemeColors {
   sidebarActive: string;
 }
 
+/** @deprecated use {@link ColorThemeColors} */
+type ThemeColors = ColorThemeColors;
+
 export interface ColorTheme {
-  id: ColorThemeId;
+  /** Built-in theme id, or an installed theme-pack id. */
+  id: ColorThemeId | string;
   name: string;
   swatch: string;
   light: ThemeColors;

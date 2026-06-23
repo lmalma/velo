@@ -48,7 +48,12 @@ import { QuickStepEditor } from "./QuickStepEditor";
 import { SmartLabelEditor } from "./SmartLabelEditor";
 import { SHORTCUTS, getDefaultKeyMap } from "@/constants/shortcuts";
 import { useShortcutStore } from "@/stores/shortcutStore";
-import { COLOR_THEMES } from "@/constants/themes";
+import { getAllThemes, isThemePack } from "@/services/plugins/themeRegistry";
+import {
+  listFeaturePlugins,
+  isPluginEnabled,
+  setPluginEnabled,
+} from "@/services/plugins/featureRegistry";
 import {
   getAliasesForAccount,
   setDefaultAlias,
@@ -466,7 +471,7 @@ export function SettingsPage() {
                     </SettingRow>
                     <SettingRow label="Accent color">
                       <div className="flex items-center gap-2">
-                        {COLOR_THEMES.map((t) => {
+                        {getAllThemes().map((t) => {
                           const isSelected = colorTheme === t.id;
                           return (
                             <button
@@ -523,6 +528,8 @@ export function SettingsPage() {
                       onToggle={handleAutostartToggle}
                     />
                   </Section>
+
+                  <PluginsSection />
 
                   <Section title="Privacy & Security">
                     <ToggleRow
@@ -2134,6 +2141,45 @@ function SidebarNavEditor() {
           <RotateCcw size={12} />
           Reset to defaults
         </button>
+      )}
+    </Section>
+  );
+}
+
+function PluginsSection() {
+  const featurePlugins = listFeaturePlugins();
+  const [enabledMap, setEnabledMap] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(featurePlugins.map((p) => [p.id, isPluginEnabled(p.id)])),
+  );
+  const themePacks = getAllThemes().filter((t) => isThemePack(t.id));
+
+  const toggle = async (id: string) => {
+    const next = !enabledMap[id];
+    setEnabledMap((m) => ({ ...m, [id]: next }));
+    await setPluginEnabled(id, next);
+  };
+
+  return (
+    <Section title="Plugins">
+      <p className="text-xs text-text-tertiary">
+        Theme packs: drop a <code>.json</code> theme file into the <code>themes</code> folder
+        in Velo&apos;s app-data directory, then restart.{" "}
+        {themePacks.length > 0
+          ? `${themePacks.length} installed: ${themePacks.map((t) => t.name).join(", ")}.`
+          : "None installed yet."}
+      </p>
+      {featurePlugins.length === 0 ? (
+        <p className="text-xs text-text-tertiary">No feature plugins available yet.</p>
+      ) : (
+        featurePlugins.map((p) => (
+          <ToggleRow
+            key={p.id}
+            label={p.name}
+            description={p.description}
+            checked={!!enabledMap[p.id]}
+            onToggle={() => toggle(p.id)}
+          />
+        ))
       )}
     </Section>
   );

@@ -71,8 +71,10 @@ import { OfflineBanner } from "./components/ui/OfflineBanner";
 import { UpdateToast } from "./components/ui/UpdateToast";
 import { ErrorBoundary } from "./components/ui/ErrorBoundary";
 import { formatSyncError } from "./utils/networkErrors";
-import { getThemeById, COLOR_THEMES } from "./constants/themes";
-import type { ColorThemeId } from "./constants/themes";
+import { resolveTheme, getAllThemes } from "./services/plugins/themeRegistry";
+import { loadThemePacks } from "./services/plugins/themePackLoader";
+import { registerBuiltinPlugins } from "./services/plugins/builtins";
+import { loadPluginState } from "./services/plugins/featureRegistry";
 import { router } from "./router";
 import { getSelectedThreadId } from "./router/navigate";
 
@@ -190,6 +192,12 @@ export default function App() {
       try {
         await runMigrations();
 
+        // Plugins: register built-in feature plugins, load their enabled state,
+        // and load any installed theme packs before restoring the saved theme.
+        registerBuiltinPlugins();
+        await loadPluginState();
+        await loadThemePacks();
+
         const ui = useUIStore.getState();
 
         // Restore persisted theme
@@ -259,10 +267,10 @@ export default function App() {
           ui.setFontScale(savedFontScale);
         }
 
-        // Restore color theme
+        // Restore color theme (built-in or installed theme pack)
         const savedColorTheme = await getSetting("color_theme");
-        if (savedColorTheme && COLOR_THEMES.some((t) => t.id === savedColorTheme)) {
-          ui.setColorTheme(savedColorTheme as ColorThemeId);
+        if (savedColorTheme && getAllThemes().some((t) => t.id === savedColorTheme)) {
+          ui.setColorTheme(savedColorTheme);
         }
 
         // Restore inbox view mode
@@ -468,7 +476,7 @@ export default function App() {
         for (const p of props) root.style.removeProperty(p);
         return;
       }
-      const themeData = getThemeById(colorTheme);
+      const themeData = resolveTheme(colorTheme);
       const isDark =
         theme === "dark" ||
         (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
