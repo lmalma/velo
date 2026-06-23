@@ -5,10 +5,38 @@ const tauriFs = createMockTauriFs();
 
 vi.mock("@tauri-apps/plugin-fs", () => tauriFs.mock);
 
+// In-memory keychain backing the mocked Rust `keychain_*` commands.
+const keychain = { value: null as string | null };
+
+function defaultInvoke(cmd: string, args?: Record<string, unknown>): Promise<unknown> {
+  switch (cmd) {
+    case "keychain_get":
+      return Promise.resolve(keychain.value);
+    case "keychain_set":
+      keychain.value = (args?.secret as string) ?? null;
+      return Promise.resolve();
+    case "keychain_delete":
+      keychain.value = null;
+      return Promise.resolve();
+    default:
+      return Promise.reject(new Error(`unexpected command ${cmd}`));
+  }
+}
+
+const invoke = vi.fn(defaultInvoke);
+
+vi.mock("@tauri-apps/api/core", () => ({ invoke }));
+
 describe("crypto", () => {
   beforeEach(() => {
     vi.resetModules();
     tauriFs.store.clear();
+    tauriFs.mock.remove.mockClear();
+    tauriFs.mock.writeTextFile.mockClear();
+    tauriFs.mock.readTextFile.mockClear();
+    keychain.value = null;
+    invoke.mockReset();
+    invoke.mockImplementation(defaultInvoke);
   });
 
   it("encrypts and decrypts a value roundtrip", async () => {
@@ -58,42 +86,89 @@ describe("crypto", () => {
 
   it("handles unicode content", async () => {
     const { encryptValue, decryptValue } = await import("./crypto");
-    const plaintext = "Hello World! Emoji test";
+    const plaintext = "Hello World! שלום עולם 🔐";
     const encrypted = await encryptValue(plaintext);
     const decrypted = await decryptValue(encrypted);
     expect(decrypted).toBe(plaintext);
   });
 
-  it("uses baseDir option for FS operations", async () => {
+  it("generates a new key into the keychain on a fresh install (never a file)", async () => {
     const { encryptValue } = await import("./crypto");
+    await encryptValue("first");
 
-    await encryptValue("test");
-
-    expect(tauriFs.mock.exists).toHaveBeenCalledWith(
-      "velo.key",
-      expect.objectContaining({ baseDir: 26 }),
-    );
-    expect(tauriFs.mock.writeTextFile).toHaveBeenCalledWith(
-      "velo.key",
-      expect.any(String),
-      expect.objectContaining({ baseDir: 26 }),
-    );
+    expect(invoke).toHaveBeenCalledWith("keychain_set", { secret: expect.any(String) });
+    expect(tauriFs.mock.writeTextFile).not.toHaveBeenCalled();
+    expect(keychain.value).toBeTruthy();
   });
 
-  it("reads existing key from file using baseDir", async () => {
-    // Pre-seed a key in the mock store
+  it("reads an existing key from the keychain without rewriting it", async () => {
     const mockKey = btoa(String.fromCharCode(...new Uint8Array(32).fill(42)));
+    keychain.value = mockKey;
+
+    const { encryptValue, decryptValue } = await import("./crypto");
+    const encrypted = await encryptValue("kc-roundtrip");
+
+    expect(invoke).not.toHaveBeenCalledWith("keychain_set", expect.anything());
+    expect(await decryptValue(encrypted)).toBe("kc-roundtrip");
+  });
+
+  it("migrates the legacy key file into the keychain, then deletes the file", async () => {
+    const mockKey = btoa(String.fromCharCode(...new Uint8Array(32).fill(5)));
     tauriFs.store.set("velo.key", mockKey);
 
     const { encryptValue, decryptValue } = await import("./crypto");
-    const encrypted = await encryptValue("round-trip-test");
+    const encrypted = await encryptValue("migrated");
 
+    expect(invoke).toHaveBeenCalledWith("keychain_set", { secret: mockKey });
+    expect(tauriFs.mock.remove).toHaveBeenCalledWith(
+      "velo.key",
+      expect.objectContaining({ baseDir: 26 }),
+    );
+    expect(keychain.value).toBe(mockKey);
+    // Same key bytes survive the move, so pre-existing ciphertext still decrypts.
+    expect(await decryptValue(encrypted)).toBe("migrated");
+  });
+
+  it("does NOT delete the legacy file if keychain read-back fails verification", async () => {
+    const mockKey = btoa(String.fromCharCode(...new Uint8Array(32).fill(7)));
+    tauriFs.store.set("velo.key", mockKey);
+    // keychain_set silently drops the value → read-back never matches.
+    invoke.mockImplementation((cmd: string) =>
+      cmd === "keychain_get" ? Promise.resolve(null) : Promise.resolve(),
+    );
+
+    const { encryptValue, decryptValue } = await import("./crypto");
+    const encrypted = await encryptValue("safety");
+
+    expect(tauriFs.mock.remove).not.toHaveBeenCalled();
+    // App keeps working via the still-present legacy file.
+    expect(await decryptValue(encrypted)).toBe("safety");
+  });
+
+  it("falls back to the legacy file when the keychain is unavailable", async () => {
+    const mockKey = btoa(String.fromCharCode(...new Uint8Array(32).fill(9)));
+    tauriFs.store.set("velo.key", mockKey);
+    invoke.mockImplementation(() => Promise.reject(new Error("no secret service")));
+
+    const { encryptValue, decryptValue } = await import("./crypto");
+    const encrypted = await encryptValue("offline");
+
+    expect(tauriFs.mock.remove).not.toHaveBeenCalled();
     expect(tauriFs.mock.readTextFile).toHaveBeenCalledWith(
       "velo.key",
       expect.objectContaining({ baseDir: 26 }),
     );
+    expect(await decryptValue(encrypted)).toBe("offline");
+  });
 
-    const decrypted = await decryptValue(encrypted);
-    expect(decrypted).toBe("round-trip-test");
+  it("migrateKeyToKeychain is idempotent when a key is already stored", async () => {
+    keychain.value = "already-there";
+
+    const { migrateKeyToKeychain } = await import("./crypto");
+    const result = await migrateKeyToKeychain();
+
+    expect(result).toBe("already-there");
+    expect(invoke).not.toHaveBeenCalledWith("keychain_set", expect.anything());
+    expect(tauriFs.mock.remove).not.toHaveBeenCalled();
   });
 });

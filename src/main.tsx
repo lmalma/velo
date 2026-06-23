@@ -10,6 +10,15 @@ const params = new URLSearchParams(window.location.search);
 const isThreadWindow = params.has("thread") && params.has("account");
 const isComposerWindow = params.has("compose");
 
+// Migrate the encryption key from the legacy plaintext file into the OS keychain.
+// Main window only, so secondary windows don't race the credential store. Idempotent
+// and fire-and-forget; getOrCreateKey also self-heals if a read lands first.
+if (!isThreadWindow && !isComposerWindow) {
+  import("./utils/crypto")
+    .then((m) => m.migrateKeyToKeychain())
+    .catch((err) => console.error("Key migration failed:", err));
+}
+
 function Root() {
   if (isThreadWindow) return <ThreadWindow />;
   if (isComposerWindow) return <ComposerWindow />;

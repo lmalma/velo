@@ -8,6 +8,7 @@ use tauri_plugin_autostart::MacosLauncher;
 
 mod commands;
 mod imap;
+mod keychain;
 mod oauth;
 mod smtp;
 
@@ -112,6 +113,9 @@ pub fn run() {
             commands::imap_delta_check,
             commands::smtp_send_email,
             commands::smtp_test_connection,
+            keychain::keychain_get,
+            keychain::keychain_set,
+            keychain::keychain_delete,
         ])
         .setup(|app| {
             {
