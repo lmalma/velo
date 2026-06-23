@@ -57,8 +57,11 @@ export async function executeUnsubscribe(
   let method = "browser";
   let success = false;
 
-  // Method 1: RFC 8058 one-click HTTP POST
-  if (parsed.hasOneClick && parsed.httpUrl) {
+  // Method 1: RFC 8058 one-click HTTPS POST.
+  // RFC 8058 endpoints are HTTPS by spec; refuse plaintext http:// to avoid a
+  // backend POST over an insecure channel — those fall through to the browser
+  // fallback (Method 3) instead.
+  if (parsed.hasOneClick && parsed.httpUrl && parsed.httpUrl.startsWith("https://")) {
     try {
       const response = await fetch(parsed.httpUrl, {
         method: "POST",
