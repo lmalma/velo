@@ -1,0 +1,143 @@
+{
+  "switcher": {
+    "addAccountLarge": "Add Account",
+    "accountsHeader": "Accounts",
+    "addAccount": "Add account"
+  },
+  "common": {
+    "back": "Back",
+    "next": "Next",
+    "addAccount": "Add Account"
+  },
+  "provider": {
+    "title": "Add Account",
+    "intro": "Choose how you want to connect your email account.",
+    "gmail": {
+      "name": "Google (Gmail)",
+      "description": "Connect via OAuth with full Gmail API support"
+    },
+    "imap": {
+      "name": "IMAP / SMTP",
+      "description": "Connect any email provider with manual server configuration"
+    },
+    "caldav": {
+      "name": "CalDAV (Calendar Only)",
+      "description": "Connect iCloud, Fastmail, Nextcloud, or any CalDAV calendar server"
+    }
+  },
+  "gmail": {
+    "title": "Add Gmail Account",
+    "intro": "Sign in with your Google account to connect it to Velo.",
+    "waitingTitle": "Waiting for Google sign-in...",
+    "waitingHint": "Complete the sign-in in your browser, then return here.",
+    "signIn": "Sign in with Google",
+    "waiting": "Waiting...",
+    "checking": "Checking..."
+  },
+  "setup": {
+    "title": "Google API Setup",
+    "intro": "To connect Gmail accounts, you need a Google Cloud OAuth Client ID.",
+    "step1Prefix": "Go to the ",
+    "step1Link": "Google Cloud Console",
+    "step2": "Create a project (or use an existing one)",
+    "step3": "Enable the Gmail API",
+    "step4": "Create OAuth 2.0 credentials (Web application type)",
+    "step5Prefix": "Add ",
+    "step5Suffix": " as an authorized redirect URI",
+    "step6": "Copy the Client ID and Client Secret below",
+    "clientIdPlaceholder": "Paste your Client ID here...",
+    "clientSecretPlaceholder": "Paste your Client Secret here...",
+    "secretRequiredHint": "Required for Web application credentials",
+    "saving": "Saving...",
+    "saveContinue": "Save & Continue"
+  },
+  "caldav": {
+    "title": "Add CalDAV Calendar",
+    "accountTitle": "CalDAV Calendar Account",
+    "accountSubtitle": "Connect to iCloud, Fastmail, Nextcloud, or any CalDAV server",
+    "emailLabel": "Email",
+    "emailPlaceholder": "your@email.com",
+    "displayNameLabel": "Display Name (optional)",
+    "displayNamePlaceholder": "My Calendar",
+    "detected": "Detected: {{provider}}",
+    "appPasswordNotice": "This provider requires an app-specific password. Generate one in your provider's security settings.",
+    "serverUrlLabel": "CalDAV Server URL",
+    "serverUrlPlaceholder": "https://caldav.example.com/",
+    "usernameLabel": "Username",
+    "appPasswordLabel": "App Password",
+    "passwordLabel": "Password",
+    "appPasswordPlaceholder": "App-specific password",
+    "passwordPlaceholder": "Password",
+    "testConnect": "Test & Connect",
+    "testing": "Testing connection...",
+    "foundCalendars_one": "Found {{count}} calendar",
+    "foundCalendars_other": "Found {{count}} calendars",
+    "connectionFailed": "Connection failed",
+    "saveFailed": "Failed to save account",
+    "creating": "Creating...",
+    "addAccount": "Add Account",
+    "retry": "Retry",
+    "doneTitle": "CalDAV account added!",
+    "doneSubtitle": "Your calendars will sync automatically.",
+    "done": "Done"
+  },
+  "imap": {
+    "title": "Add IMAP/SMTP Account",
+    "steps": {
+      "basic": "Account",
+      "imap": "Incoming",
+      "smtp": "Outgoing",
+      "test": "Verify"
+    },
+    "errors": {
+      "unknownProvider": "Unknown provider: {{provider}}",
+      "enterClientId": "Please enter a Client ID first."
+    },
+    "authMethodLabel": "Authentication Method",
+    "password": "Password",
+    "oauth2": "OAuth2",
+    "clientIdLabel": "Client ID",
+    "clientIdPlaceholder": "{{provider}} app Client ID",
+    "clientSecretLabel": "Client Secret (optional)",
+    "clientSecretPlaceholder": "Leave blank for public clients",
+    "connectedAs": "Connected as",
+    "connecting": "Connecting...",
+    "signInWith": "Sign in with {{provider}}",
+    "registerHint": "You need to register an app with {{provider}} to get a Client ID. ",
+    "registerMicrosoft": "Register at the Azure Portal (App Registrations) with redirect URI ",
+    "registerYahoo": "Register at the Yahoo Developer Network with redirect URI ",
+    "emailAddressLabel": "Email Address",
+    "emailAddressPlaceholder": "you@example.com",
+    "displayNameLabel": "Display Name (optional)",
+    "displayNamePlaceholder": "Your Name",
+    "usernameLabel": "Username (optional)",
+    "usernamePlaceholder": "Leave blank to use your email address",
+    "usernameHint": "Only needed if your login username differs from your email address.",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your email password or app password",
+    "passwordHint": "If your provider requires it, use an app-specific password.",
+    "autoConfiguredHint": "Server settings have been auto-configured for your provider. You can adjust them if needed.",
+    "imapServerLabel": "IMAP Server",
+    "imapServerPlaceholder": "imap.example.com",
+    "portLabel": "Port",
+    "securityLabel": "Security",
+    "securitySslTls": "SSL/TLS",
+    "securityStarttls": "STARTTLS",
+    "securityNone": "None",
+    "acceptSelfSigned": "Accept self-signed certificates",
+    "acceptSelfSignedHint": "Enable for local mail bridges like ProtonMail Bridge",
+    "smtpServerLabel": "SMTP Server",
+    "smtpServerPlaceholder": "smtp.example.com",
+    "useSamePassword": "Use same password as IMAP",
+    "smtpPasswordLabel": "SMTP Password",
+    "smtpPasswordPlaceholder": "SMTP password",
+    "testIntro": "Test your connection settings before adding the account.",
+    "imapConnection": "IMAP Connection",
+    "smtpConnection": "SMTP Connection",
+    "testingConnection": "Testing...",
+    "testConnection": "Test Connection",
+    "retestConnection": "Re-test Connection",
+    "adding": "Adding...",
+    "addAccount": "Add Account"
+  }
+}

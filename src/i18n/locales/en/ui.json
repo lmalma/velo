@@ -1,0 +1,52 @@
+{
+  "confirm": {
+    "confirm": "Confirm",
+    "loading": "..."
+  },
+  "dateTimePicker": {
+    "customDateTime": "Custom date & time"
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "defaultMessage": "An unexpected error occurred",
+    "tryAgain": "Try again"
+  },
+  "offline": {
+    "message": "You're offline — changes will sync when you reconnect"
+  },
+  "update": {
+    "available": "Velo v{{version}} is available",
+    "later": "Later",
+    "updating": "Updating...",
+    "updateNow": "Update Now"
+  },
+  "contextMenu": {
+    "syncFolder": "Sync this folder",
+    "editLabel": "Edit label",
+    "deleteLabel": "Delete label",
+    "reply": "Reply",
+    "replyAll": "Reply All",
+    "forward": "Forward",
+    "archive": "Archive",
+    "delete": "Delete",
+    "deletePermanently": "Delete Permanently",
+    "markAsUnread": "Mark as Unread",
+    "markAsRead": "Mark as Read",
+    "unstar": "Unstar",
+    "star": "Star",
+    "snooze": "Snooze...",
+    "unpin": "Unpin",
+    "pin": "Pin",
+    "unmute": "Unmute",
+    "mute": "Mute",
+    "notSpam": "Not Spam",
+    "reportSpam": "Report Spam",
+    "applyLabel": "Apply Label",
+    "moveToFolder": "Move to Folder",
+    "moveToCategory": "Move to Category",
+    "quickSteps": "Quick Steps",
+    "openInNewWindow": "Open in New Window",
+    "copyMessageText": "Copy Message Text",
+    "viewSource": "View Source"
+  }
+}

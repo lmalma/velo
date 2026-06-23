@@ -1,0 +1,57 @@
+{
+  "askInbox": {
+    "title": "שאל את תיבת הדואר",
+    "placeholder": "שאל שאלה על הודעות הדוא\"ל שלך...",
+    "searching": "מחפש בתיבת הדואר שלך...",
+    "error": "מצטערים, משהו השתבש. בדוק את הגדרות ה-AI ונסה שוב.",
+    "sources": "מקורות ({{count}})",
+    "unknownSender": "לא ידוע",
+    "noSubject": "(ללא נושא)",
+    "askAnother": "שאל שאלה נוספת",
+    "emptyHint": "שאל כל דבר על הודעות הדוא\"ל שלך — פגישות, שיחות, קבצים מצורפים ועוד."
+  },
+  "commandPalette": {
+    "placeholder": "הקלד פקודה...",
+    "noCommands": "לא נמצאו פקודות",
+    "categories": {
+      "navigation": "ניווט",
+      "actions": "פעולות",
+      "tasks": "משימות",
+      "ai": "AI",
+      "settings": "הגדרות",
+      "templates": "תבניות"
+    },
+    "commands": {
+      "goInbox": "עבור לתיבת הדואר הנכנס",
+      "goStarred": "עבור למסומנים בכוכב",
+      "goSent": "עבור לדואר שנשלח",
+      "goDrafts": "עבור לטיוטות",
+      "goSnoozed": "עבור לנדחים",
+      "goTrash": "עבור לאשפה",
+      "goAll": "עבור לכל הדואר",
+      "compose": "כתוב הודעה חדשה",
+      "closeThread": "סגור שרשור",
+      "notSpam": "לא ספאם",
+      "reportSpam": "דווח כספאם",
+      "createTask": "צור משימה",
+      "createTaskAi": "צור משימה מהודעת דוא\"ל (AI)",
+      "viewTasks": "הצג משימות",
+      "toggleTaskPanel": "הצג/הסתר חלונית משימות",
+      "askAi": "שאל את ה-AI על תיבת הדואר שלך",
+      "toggleSidebar": "הצג/הסתר סרגל צד",
+      "themeLight": "עבור לערכת נושא בהירה",
+      "themeDark": "עבור לערכת נושא כהה",
+      "themeSystem": "השתמש בערכת הנושא של המערכת",
+      "insertTemplate": "הוסף: {{name}}"
+    }
+  },
+  "searchBar": {
+    "placeholder": "חיפוש... (from: to: has:attachment)",
+    "saveAsSmartFolder": "שמור כתיקייה חכמה",
+    "nameLabel": "שם",
+    "saveSubmit": "שמור"
+  },
+  "shortcutsHelp": {
+    "title": "קיצורי מקלדת"
+  }
+}

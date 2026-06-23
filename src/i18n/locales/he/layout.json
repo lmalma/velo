@@ -1,0 +1,90 @@
+{
+  "list": {
+    "smartFolderFallback": "תיקייה חכמה",
+    "inboxCategory": "דואר נכנס — {{category}}",
+    "conversationCount_one": "שיחה אחת",
+    "conversationCount_other": "{{count}} שיחות",
+    "filter": {
+      "all": "הכל",
+      "unread": "לא נקראו",
+      "read": "נקראו"
+    },
+    "selectedCount": "{{count}} נבחרו",
+    "archiveSelected": "העבר לארכיון את הנבחרים",
+    "deleteSelected": "מחק את הנבחרים",
+    "clearSelection": "נקה בחירה",
+    "otherEmails": "הודעות אחרות",
+    "loadingMore": "טוען עוד...",
+    "allLoaded": "כל השיחות נטענו"
+  },
+  "empty": {
+    "noResultsTitle": "לא נמצאו תוצאות",
+    "noResultsSubtitle": "נסה מונח חיפוש אחר",
+    "filteredTitle": "אין הודעות {{filter}}",
+    "filteredSubtitle": "נסה לשנות את הסינון",
+    "noAccountTitle": "לא מחובר חשבון",
+    "noAccountSubtitle": "הוסף חשבון Gmail כדי להתחיל",
+    "category": {
+      "primaryTitle": "הקטגוריה הראשית ריקה",
+      "primarySubtitle": "אין שיחות חשובות",
+      "updatesTitle": "אין עדכונים",
+      "updatesSubtitle": "התראות והודעות עסקה יופיעו כאן",
+      "promotionsTitle": "אין מבצעים",
+      "promotionsSubtitle": "הודעות שיווק ומבצעים יופיעו כאן",
+      "socialTitle": "אין הודעות מרשתות חברתיות",
+      "socialSubtitle": "התראות מרשתות חברתיות יופיעו כאן",
+      "newslettersTitle": "אין ניוזלטרים",
+      "newslettersSubtitle": "ניוזלטרים ומנויים יופיעו כאן"
+    },
+    "inboxTitle": "סיימת עם הכל",
+    "inboxSubtitle": "אין שיחות חדשות",
+    "starredTitle": "אין שיחות מסומנות בכוכב",
+    "starredSubtitle": "סמן הודעות בכוכב כדי למצוא אותן כאן",
+    "snoozedTitle": "אין הודעות שנדחו",
+    "snoozedSubtitle": "הודעות שנדחו יופיעו כאן",
+    "sentTitle": "אין הודעות שנשלחו",
+    "draftsTitle": "אין טיוטות",
+    "trashTitle": "האשפה ריקה",
+    "spamTitle": "אין דואר זבל",
+    "spamSubtitle": "נראה מצוין!",
+    "allTitle": "אין עדיין הודעות",
+    "smartFolderTitle": "אין הודעות תואמות",
+    "smartFolderSubtitle": "נסה לשנות את שאילתת התיקייה החכמה",
+    "labelTitle": "אין כאן כלום",
+    "labelSubtitle": "אין שיחות עם תווית זו"
+  },
+  "readingPane": {
+    "title": "Velo",
+    "subtitle": "בחר הודעה לקריאה"
+  },
+  "sidebar": {
+    "smartFolders": "תיקיות חכמות",
+    "labels": "תוויות",
+    "compose": "כתיבת הודעה",
+    "addSmartFolder": "הוסף תיקייה חכמה",
+    "addLabel": "הוסף תווית",
+    "editLabel": "ערוך תווית",
+    "showLess": "הצג פחות",
+    "moreCount": "עוד {{count}}",
+    "switchToUnified": "עבור לדואר נכנס מאוחד",
+    "switchToSplit": "עבור לדואר נכנס מפוצל",
+    "expandSidebar": "הרחב סרגל צד",
+    "collapseSidebar": "כווץ סרגל צד",
+    "newSmartFolderTitle": "תיקייה חכמה חדשה",
+    "nameLabel": "שם",
+    "namePlaceholder": "לדוגמה: לא נקראו מהבוס",
+    "queryLabel": "שאילתת חיפוש",
+    "queryPlaceholder": "לדוגמה: is:unread from:boss",
+    "pendingChanges_one": "שינוי אחד ממתין",
+    "pendingChanges_other": "{{count}} שינויים ממתינים"
+  },
+  "nav": {
+    "smartFolders": "תיקיות חכמות"
+  },
+  "titleBar": {
+    "minimize": "מזער",
+    "maximize": "הגדל",
+    "restore": "שחזר",
+    "close": "סגור"
+  }
+}

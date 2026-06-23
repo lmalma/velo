@@ -1,0 +1,52 @@
+{
+  "confirm": {
+    "confirm": "אישור",
+    "loading": "..."
+  },
+  "dateTimePicker": {
+    "customDateTime": "תאריך ושעה מותאמים"
+  },
+  "errorBoundary": {
+    "title": "משהו השתבש",
+    "defaultMessage": "אירעה שגיאה בלתי צפויה",
+    "tryAgain": "נסה שוב"
+  },
+  "offline": {
+    "message": "אתה במצב לא מקוון — השינויים יסונכרנו כשתתחבר מחדש"
+  },
+  "update": {
+    "available": "‏Velo v{{version}} זמין",
+    "later": "מאוחר יותר",
+    "updating": "מעדכן...",
+    "updateNow": "עדכן עכשיו"
+  },
+  "contextMenu": {
+    "syncFolder": "סנכרן תיקייה זו",
+    "editLabel": "ערוך תווית",
+    "deleteLabel": "מחק תווית",
+    "reply": "השב",
+    "replyAll": "השב לכולם",
+    "forward": "העבר",
+    "archive": "העבר לארכיון",
+    "delete": "מחק",
+    "deletePermanently": "מחק לצמיתות",
+    "markAsUnread": "סמן כלא נקרא",
+    "markAsRead": "סמן כנקרא",
+    "unstar": "בטל כוכב",
+    "star": "סמן בכוכב",
+    "snooze": "נודניק...",
+    "unpin": "בטל הצמדה",
+    "pin": "הצמד",
+    "unmute": "בטל השתקה",
+    "mute": "השתק",
+    "notSpam": "לא ספאם",
+    "reportSpam": "דווח כספאם",
+    "applyLabel": "החל תווית",
+    "moveToFolder": "העבר לתיקייה",
+    "moveToCategory": "העבר לקטגוריה",
+    "quickSteps": "צעדים מהירים",
+    "openInNewWindow": "פתח בחלון חדש",
+    "copyMessageText": "העתק טקסט הודעה",
+    "viewSource": "הצג מקור"
+  }
+}

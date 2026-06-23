@@ -1,0 +1,202 @@
+{
+  "actionBar": {
+    "noReply": "שולח זה אינו מקבל תשובות",
+    "replyAllShortcut": "השב לכולם (r)",
+    "replyShortcut": "השב (r)",
+    "replyAltShortcut": "השב (a)",
+    "replyAllAltShortcut": "השב לכולם (a)",
+    "forwardShortcut": "העבר (f)",
+    "archiveShortcut": "העבר לארכיון (e)",
+    "deleteShortcut": "מחק (#)",
+    "markUnread": "סמן כלא נקרא",
+    "markRead": "סמן כנקרא",
+    "unstarShortcut": "בטל סימון כוכב (s)",
+    "starShortcut": "סמן בכוכב (s)",
+    "snoozeShortcut": "דחה (h)",
+    "notSpamShortcut": "לא ספאם (!)",
+    "reportSpamShortcut": "דווח כספאם (!)",
+    "moveToFolderShortcut": "העבר לתיקייה (v)",
+    "unpinShortcut": "בטל הצמדה (p)",
+    "pinShortcut": "הצמד (p)",
+    "unmuteShortcut": "בטל השתקה (m)",
+    "muteShortcut": "השתק (m)",
+    "cancelFollowUp": "בטל תזכורת מעקב",
+    "remindIfNoReply": "הזכר לי אם אין תשובה",
+    "unsubscribing": "מסיר מרשימת תפוצה...",
+    "unsubscribed": "הוסר מרשימת התפוצה",
+    "unsubscribeShortcut": "הסר מרשימת תפוצה (u)",
+    "print": "הדפס",
+    "exportEml": "ייצא כקובץ ‎.eml",
+    "openInNewWindow": "פתח בחלון חדש",
+    "hideTaskPanel": "הסתר חלונית משימות",
+    "showTaskPanel": "הצג חלונית משימות",
+    "hideContactSidebar": "הסתר סרגל איש קשר",
+    "showContactSidebar": "הצג סרגל איש קשר"
+  },
+  "attachments": {
+    "count_one": "קובץ מצורף אחד",
+    "count_other": "{{count}} קבצים מצורפים",
+    "unnamed": "ללא שם",
+    "attachment": "קובץ מצורף",
+    "saving": "שומר...",
+    "download": "הורד",
+    "loadingPreview": "טוען תצוגה מקדימה...",
+    "failedToLoadPreview": "טעינת התצוגה המקדימה נכשלה",
+    "pdfPreview": "תצוגה מקדימה של PDF",
+    "previewNotAvailable": "אין תצוגה מקדימה זמינה לסוג קובץ זה",
+    "unknownType": "סוג לא ידוע",
+    "failedToLoadText": "טעינת הטקסט נכשלה",
+    "loading": "טוען...",
+    "documentPdf": "מסמך.pdf",
+    "image": "תמונה"
+  },
+  "auth": {
+    "passed": "האימות עבר בהצלחה",
+    "warning": "אזהרת אימות",
+    "failed": "האימות נכשל",
+    "unknown": "אימות לא ידוע"
+  },
+  "authWarning": {
+    "title": "האימות נכשל",
+    "description": "הודעה זו מ-{{sender}} נכשלה בבדיקות אימות הדואר (SPF/DKIM/DMARC). היזהר עם קישורים או קבצים מצורפים כלשהם.",
+    "thisSender": "שולח זה",
+    "dismiss": "סגור אזהרה"
+  },
+  "contactSidebar": {
+    "close": "סגור סרגל איש קשר",
+    "saveName": "שמור שם",
+    "sendEmail": "שלח אימייל",
+    "copied": "הועתק!",
+    "copyEmail": "העתק אימייל",
+    "removeVip": "הסר מ-VIP",
+    "markVip": "סמן כ-VIP",
+    "added": "נוסף!",
+    "addToContacts": "הוסף לאנשי קשר",
+    "editName": "ערוך שם",
+    "emailCount": "{{count}} אימיילים",
+    "firstEmail": "אימייל ראשון: {{date}}",
+    "lastEmail": "אימייל אחרון: {{date}}",
+    "notes": "הערות",
+    "addNote": "הוסף הערה...",
+    "sharedFiles": "קבצים משותפים",
+    "othersAtDomain": "אחרים ב-@{{domain}}",
+    "recentConversations": "שיחות אחרונות",
+    "noSubject": "(ללא נושא)"
+  },
+  "followUp": {
+    "title": "הזכר לי אם אין תשובה...",
+    "submitLabel": "קבע תזכורת",
+    "in1Day": "בעוד יום",
+    "in2Days": "בעוד יומיים",
+    "in3Days": "בעוד 3 ימים",
+    "in1Week": "בעוד שבוע"
+  },
+  "inlineReply": {
+    "placeholder": "כתוב את תשובתך...",
+    "noReply": "שולח זה אינו מקבל תשובות",
+    "reply": "השב",
+    "replyAll": "השב לכולם",
+    "forward": "העבר",
+    "to": "אל {{recipients}}",
+    "cancel": "ביטול",
+    "generatingDraft": "מייצר טיוטה...",
+    "expandToComposer": "הרחב לעורך המלא",
+    "expand": "הרחב",
+    "regenerateDraft": "צור מחדש טיוטת AI",
+    "regenerate": "צור מחדש",
+    "clearDraft": "נקה טיוטת AI",
+    "clear": "נקה"
+  },
+  "linkConfirm": {
+    "highRisk": "קישור בסיכון גבוה",
+    "suspicious": "קישור חשוד",
+    "fullUrl": "כתובת מלאה",
+    "linkText": "טקסט הקישור",
+    "issuesDetected": "בעיות שזוהו ({{count}})",
+    "points": "({{score}} נק׳)",
+    "goBack": "חזור",
+    "openAnyway": "פתח בכל זאת"
+  },
+  "messageItem": {
+    "unknown": "לא ידוע",
+    "to": "אל: {{recipients}}",
+    "loading": "טוען...",
+    "unsubscribing": "מסיר מרשימת תפוצה...",
+    "unsubscribed": "הוסר מרשימת התפוצה",
+    "unsubscribeFailed": "הסרה מרשימת התפוצה נכשלה — לחץ כדי לנסות שוב",
+    "unsubscribe": "הסר מרשימת תפוצה"
+  },
+  "moveToFolder": {
+    "placeholder": "העבר אל...",
+    "noMatches": "אין תיקיות או תוויות תואמות",
+    "system": "מערכת",
+    "navigate": "ניווט",
+    "select": "בחירה",
+    "close": "סגירה"
+  },
+  "phishing": {
+    "highRiskLinks": "זוהו קישורים בסיכון גבוה",
+    "suspiciousLinks": "זוהו קישורים חשודים",
+    "linkCount_one": "נמצא קישור חשוד אחד",
+    "linkCount_other": "נמצאו {{count}} קישורים חשודים",
+    "caution": " בהודעה זו. היזהר לפני לחיצה על קישורים כלשהם.",
+    "trustSender": "סמוך על שולח זה"
+  },
+  "rawMessage": {
+    "title": "מקור ההודעה",
+    "copyToClipboard": "העתק ללוח",
+    "copied": "הועתק",
+    "copy": "העתק",
+    "loading": "טוען את מקור ההודעה...",
+    "failedToLoad": "טעינת מקור ההודעה נכשלה: {{error}}"
+  },
+  "smartReply": {
+    "quickReplies": "תשובות מהירות",
+    "refresh": "רענן הצעות",
+    "generating": "מייצר הצעות..."
+  },
+  "snooze": {
+    "title": "דחה עד...",
+    "submitLabel": "דחה",
+    "laterToday": "מאוחר יותר היום",
+    "tomorrow": "מחר",
+    "thisWeekend": "בסוף השבוע",
+    "nextWeek": "בשבוע הבא"
+  },
+  "threadCard": {
+    "unread": "לא נקרא ",
+    "unknown": "לא ידוע",
+    "ariaLabel": "{{unread}}אימייל מ-{{sender}}: {{subject}}",
+    "noSubject": "(ללא נושא)",
+    "followUpSet": "תזכורת מעקב נקבעה",
+    "muted": "מושתק",
+    "pinned": "מוצמד",
+    "hasAttachments": "מכיל קבצים מצורפים",
+    "starred": "מסומן בכוכב"
+  },
+  "threadSummary": {
+    "title": "סיכום AI",
+    "refresh": "רענן סיכום",
+    "generating": "מייצר סיכום..."
+  },
+  "emailRenderer": {
+    "imagesHidden": "תמונות הוסתרו כדי להגן על פרטיותך.",
+    "loadImages": "טען תמונות",
+    "alwaysLoad": "טען תמיד מהשולח",
+    "emailContent": "תוכן האימייל"
+  },
+  "threadView": {
+    "thread": "שרשור",
+    "noSubject": "(ללא נושא)",
+    "muted": "מושתק",
+    "messageCount_one": "הודעה אחת בשרשור זה",
+    "messageCount_other": "{{count}} הודעות בשרשור זה",
+    "print": {
+      "from": "מאת:",
+      "to": "אל:",
+      "date": "תאריך:",
+      "email": "אימייל",
+      "noSubject": "(ללא נושא)"
+    }
+  }
+}

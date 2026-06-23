@@ -1,0 +1,57 @@
+{
+  "askInbox": {
+    "title": "Ask My Inbox",
+    "placeholder": "Ask a question about your emails...",
+    "searching": "Searching your inbox...",
+    "error": "Sorry, something went wrong. Please check your AI configuration and try again.",
+    "sources": "Sources ({{count}})",
+    "unknownSender": "Unknown",
+    "noSubject": "(no subject)",
+    "askAnother": "Ask another question",
+    "emptyHint": "Ask anything about your emails — meetings, conversations, attachments, and more."
+  },
+  "commandPalette": {
+    "placeholder": "Type a command...",
+    "noCommands": "No commands found",
+    "categories": {
+      "navigation": "Navigation",
+      "actions": "Actions",
+      "tasks": "Tasks",
+      "ai": "AI",
+      "settings": "Settings",
+      "templates": "Templates"
+    },
+    "commands": {
+      "goInbox": "Go to Inbox",
+      "goStarred": "Go to Starred",
+      "goSent": "Go to Sent",
+      "goDrafts": "Go to Drafts",
+      "goSnoozed": "Go to Snoozed",
+      "goTrash": "Go to Trash",
+      "goAll": "Go to All Mail",
+      "compose": "Compose New Email",
+      "closeThread": "Close Thread",
+      "notSpam": "Not Spam",
+      "reportSpam": "Report Spam",
+      "createTask": "Create Task",
+      "createTaskAi": "Create Task from Email (AI)",
+      "viewTasks": "View Tasks",
+      "toggleTaskPanel": "Toggle Task Panel",
+      "askAi": "Ask AI about your inbox",
+      "toggleSidebar": "Toggle Sidebar",
+      "themeLight": "Switch to Light Theme",
+      "themeDark": "Switch to Dark Theme",
+      "themeSystem": "Use System Theme",
+      "insertTemplate": "Insert: {{name}}"
+    }
+  },
+  "searchBar": {
+    "placeholder": "Search... (from: to: has:attachment)",
+    "saveAsSmartFolder": "Save as Smart Folder",
+    "nameLabel": "Name",
+    "saveSubmit": "Save"
+  },
+  "shortcutsHelp": {
+    "title": "Keyboard Shortcuts"
+  }
+}

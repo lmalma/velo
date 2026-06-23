@@ -1,0 +1,93 @@
+{
+  "addressInput": {
+    "placeholder": "Add recipients..."
+  },
+  "ai": {
+    "title": "AI Assist",
+    "promptReplyPlaceholder": "Instructions for reply (optional)...",
+    "promptComposePlaceholder": "Describe what to write...",
+    "generateReply": "Generate Reply",
+    "generate": "Generate",
+    "transform": "Transform:",
+    "improve": "Improve",
+    "shorter": "Shorter",
+    "formal": "Formal",
+    "generationFailed": "AI generation failed",
+    "transformFailed": "AI transform failed"
+  },
+  "attachments": {
+    "attach": "Attach",
+    "attachFiles": "Attach files",
+    "total": "{{size}} total"
+  },
+  "header": {
+    "modeReply": "Reply",
+    "modeReplyAll": "Reply All",
+    "modeForward": "Forward",
+    "modeNew": "New Message",
+    "collapse": "Collapse",
+    "expand": "Expand",
+    "openInNewWindow": "Open in new window"
+  },
+  "fields": {
+    "to": "To",
+    "cc": "Cc",
+    "bcc": "Bcc",
+    "from": "From",
+    "ccBcc": "Cc / Bcc",
+    "subjectLabel": "Sub",
+    "subjectPlaceholder": "Subject"
+  },
+  "editor": {
+    "placeholder": "Write your message...",
+    "dropFiles": "Drop files to attach",
+    "bold": "Bold (Ctrl+B)",
+    "italic": "Italic (Ctrl+I)",
+    "underline": "Underline (Ctrl+U)",
+    "strikethrough": "Strikethrough",
+    "bulletList": "• List",
+    "orderedList": "1. List",
+    "quote": "Quote",
+    "code": "< > Code",
+    "rule": "— Rule",
+    "link": "Link",
+    "image": "Image",
+    "insertImage": "Insert image",
+    "aiAssist": "AI Assist",
+    "ai": "AI",
+    "undo": "Undo",
+    "redo": "Redo",
+    "insertLinkTitle": "Insert Link",
+    "urlLabel": "URL",
+    "urlPlaceholder": "https://...",
+    "insert": "Insert"
+  },
+  "footer": {
+    "saving": "Saving...",
+    "draftSaved": "Draft saved",
+    "noAccount": "No account",
+    "discard": "Discard",
+    "send": "Send",
+    "scheduleSend": "Schedule send"
+  },
+  "popout": {
+    "newMessage": "New Message"
+  },
+  "schedule": {
+    "title": "Schedule send",
+    "submit": "Schedule",
+    "tomorrowMorning": "Tomorrow morning",
+    "tomorrowAfternoon": "Tomorrow afternoon",
+    "mondayMorning": "Monday morning"
+  },
+  "signature": {
+    "none": "No signature"
+  },
+  "templates": {
+    "label": "Templates"
+  },
+  "undoSend": {
+    "sending": "Sending email...",
+    "undo": "Undo"
+  }
+}

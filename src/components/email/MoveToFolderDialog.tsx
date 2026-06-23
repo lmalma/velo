@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { CSSTransition } from "react-transition-group";
 import { useLabelStore } from "@/stores/labelStore";
 import { useAccountStore } from "@/stores/accountStore";
@@ -43,11 +44,19 @@ const SYSTEM_DESTINATIONS: Destination[] = [
   { id: "SPAM", label: "Spam", icon: Ban, type: "system" },
 ];
 
+const SYSTEM_LABEL_KEYS: Record<string, string> = {
+  INBOX: "common:nav.inbox",
+  __archive__: "common:nav.archive",
+  TRASH: "common:nav.trash",
+  SPAM: "common:nav.spam",
+};
+
 export function MoveToFolderDialog({
   isOpen,
   threadIds,
   onClose,
 }: MoveToFolderDialogProps) {
+  const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const [selectedIdx, setSelectedIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -200,7 +209,7 @@ export function MoveToFolderDialog({
                 setQuery(e.target.value);
                 setSelectedIdx(0);
               }}
-              placeholder="Move to..."
+              placeholder={t("email:moveToFolder.placeholder")}
               className="flex-1 bg-transparent text-sm text-text-primary placeholder:text-text-tertiary outline-none"
               autoFocus
             />
@@ -214,7 +223,7 @@ export function MoveToFolderDialog({
           >
             {filtered.length === 0 && (
               <div className="px-3 py-4 text-center text-xs text-text-tertiary">
-                No matching folders or labels
+                {t("email:moveToFolder.noMatches")}
               </div>
             )}
             {filtered.map((dest, idx) => {
@@ -241,10 +250,10 @@ export function MoveToFolderDialog({
                         : "text-accent"
                     }
                   />
-                  <span className="truncate">{dest.label}</span>
+                  <span className="truncate">{(() => { const k = SYSTEM_LABEL_KEYS[dest.id]; return k ? t(k) : dest.label; })()}</span>
                   {dest.type === "system" && (
                     <span className="ml-auto text-[10px] text-text-tertiary uppercase tracking-wider">
-                      System
+                      {t("email:moveToFolder.system")}
                     </span>
                   )}
                 </button>
@@ -258,19 +267,19 @@ export function MoveToFolderDialog({
               <kbd className="px-1 py-0.5 rounded bg-bg-tertiary text-text-tertiary">
                 ↑↓
               </kbd>{" "}
-              navigate
+              {t("email:moveToFolder.navigate")}
             </span>
             <span>
               <kbd className="px-1 py-0.5 rounded bg-bg-tertiary text-text-tertiary">
                 ↵
               </kbd>{" "}
-              select
+              {t("email:moveToFolder.select")}
             </span>
             <span>
               <kbd className="px-1 py-0.5 rounded bg-bg-tertiary text-text-tertiary">
                 esc
               </kbd>{" "}
-              close
+              {t("email:moveToFolder.close")}
             </span>
           </div>
         </div>

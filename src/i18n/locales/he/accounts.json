@@ -1,0 +1,143 @@
+{
+  "switcher": {
+    "addAccountLarge": "הוספת חשבון",
+    "accountsHeader": "חשבונות",
+    "addAccount": "הוספת חשבון"
+  },
+  "common": {
+    "back": "חזרה",
+    "next": "הבא",
+    "addAccount": "הוספת חשבון"
+  },
+  "provider": {
+    "title": "הוספת חשבון",
+    "intro": "בחר כיצד ברצונך לחבר את חשבון הדוא\"ל שלך.",
+    "gmail": {
+      "name": "Google (Gmail)",
+      "description": "התחברות באמצעות OAuth עם תמיכה מלאה ב-Gmail API"
+    },
+    "imap": {
+      "name": "IMAP / SMTP",
+      "description": "חיבור כל ספק דוא\"ל עם הגדרת שרת ידנית"
+    },
+    "caldav": {
+      "name": "CalDAV (יומן בלבד)",
+      "description": "חיבור ל-iCloud, Fastmail, Nextcloud או כל שרת יומן CalDAV"
+    }
+  },
+  "gmail": {
+    "title": "הוספת חשבון Gmail",
+    "intro": "התחבר עם חשבון Google שלך כדי לחבר אותו ל-Velo.",
+    "waitingTitle": "ממתין להתחברות ל-Google...",
+    "waitingHint": "השלם את ההתחברות בדפדפן שלך ולאחר מכן חזור לכאן.",
+    "signIn": "התחברות עם Google",
+    "waiting": "ממתין...",
+    "checking": "בודק..."
+  },
+  "setup": {
+    "title": "הגדרת Google API",
+    "intro": "כדי לחבר חשבונות Gmail, דרוש לך Client ID של Google Cloud OAuth.",
+    "step1Prefix": "עבור אל ",
+    "step1Link": "מסוף Google Cloud",
+    "step2": "צור פרויקט (או השתמש בקיים)",
+    "step3": "הפעל את Gmail API",
+    "step4": "צור פרטי OAuth 2.0 (מסוג Web application)",
+    "step5Prefix": "הוסף את ",
+    "step5Suffix": " ככתובת הפניה (redirect URI) מאושרת",
+    "step6": "העתק את ה-Client ID וה-Client Secret למטה",
+    "clientIdPlaceholder": "הדבק כאן את ה-Client ID שלך...",
+    "clientSecretPlaceholder": "הדבק כאן את ה-Client Secret שלך...",
+    "secretRequiredHint": "נדרש עבור פרטי גישה מסוג Web application",
+    "saving": "שומר...",
+    "saveContinue": "שמירה והמשך"
+  },
+  "caldav": {
+    "title": "הוספת יומן CalDAV",
+    "accountTitle": "חשבון יומן CalDAV",
+    "accountSubtitle": "התחבר ל-iCloud, Fastmail, Nextcloud או כל שרת CalDAV",
+    "emailLabel": "דוא\"ל",
+    "emailPlaceholder": "your@email.com",
+    "displayNameLabel": "שם תצוגה (אופציונלי)",
+    "displayNamePlaceholder": "היומן שלי",
+    "detected": "זוהה: {{provider}}",
+    "appPasswordNotice": "ספק זה דורש סיסמה ייעודית לאפליקציה. צור אחת בהגדרות האבטחה של הספק שלך.",
+    "serverUrlLabel": "כתובת שרת CalDAV",
+    "serverUrlPlaceholder": "https://caldav.example.com/",
+    "usernameLabel": "שם משתמש",
+    "appPasswordLabel": "סיסמת אפליקציה",
+    "passwordLabel": "סיסמה",
+    "appPasswordPlaceholder": "סיסמה ייעודית לאפליקציה",
+    "passwordPlaceholder": "סיסמה",
+    "testConnect": "בדיקה וחיבור",
+    "testing": "בודק חיבור...",
+    "foundCalendars_one": "נמצא יומן אחד",
+    "foundCalendars_other": "נמצאו {{count}} יומנים",
+    "connectionFailed": "החיבור נכשל",
+    "saveFailed": "שמירת החשבון נכשלה",
+    "creating": "יוצר...",
+    "addAccount": "הוספת חשבון",
+    "retry": "נסה שוב",
+    "doneTitle": "חשבון CalDAV נוסף!",
+    "doneSubtitle": "היומנים שלך יסונכרנו אוטומטית.",
+    "done": "סיום"
+  },
+  "imap": {
+    "title": "הוספת חשבון IMAP/SMTP",
+    "steps": {
+      "basic": "חשבון",
+      "imap": "נכנס",
+      "smtp": "יוצא",
+      "test": "אימות"
+    },
+    "errors": {
+      "unknownProvider": "ספק לא ידוע: {{provider}}",
+      "enterClientId": "אנא הזן תחילה Client ID."
+    },
+    "authMethodLabel": "שיטת אימות",
+    "password": "סיסמה",
+    "oauth2": "OAuth2",
+    "clientIdLabel": "Client ID",
+    "clientIdPlaceholder": "Client ID של אפליקציית {{provider}}",
+    "clientSecretLabel": "Client Secret (אופציונלי)",
+    "clientSecretPlaceholder": "השאר ריק עבור לקוחות ציבוריים",
+    "connectedAs": "מחובר בתור",
+    "connecting": "מתחבר...",
+    "signInWith": "התחברות עם {{provider}}",
+    "registerHint": "עליך לרשום אפליקציה אצל {{provider}} כדי לקבל Client ID. ",
+    "registerMicrosoft": "הירשם ב-Azure Portal (App Registrations) עם כתובת הפניה (redirect URI) ",
+    "registerYahoo": "הירשם ב-Yahoo Developer Network עם כתובת הפניה (redirect URI) ",
+    "emailAddressLabel": "כתובת דוא\"ל",
+    "emailAddressPlaceholder": "you@example.com",
+    "displayNameLabel": "שם תצוגה (אופציונלי)",
+    "displayNamePlaceholder": "השם שלך",
+    "usernameLabel": "שם משתמש (אופציונלי)",
+    "usernamePlaceholder": "השאר ריק כדי להשתמש בכתובת הדוא\"ל שלך",
+    "usernameHint": "נדרש רק אם שם המשתמש להתחברות שונה מכתובת הדוא\"ל שלך.",
+    "passwordLabel": "סיסמה",
+    "passwordPlaceholder": "הזן את סיסמת הדוא\"ל שלך או סיסמת אפליקציה",
+    "passwordHint": "אם הספק שלך דורש זאת, השתמש בסיסמה ייעודית לאפליקציה.",
+    "autoConfiguredHint": "הגדרות השרת הוגדרו אוטומטית עבור הספק שלך. ניתן להתאים אותן במידת הצורך.",
+    "imapServerLabel": "שרת IMAP",
+    "imapServerPlaceholder": "imap.example.com",
+    "portLabel": "פורט",
+    "securityLabel": "אבטחה",
+    "securitySslTls": "SSL/TLS",
+    "securityStarttls": "STARTTLS",
+    "securityNone": "ללא",
+    "acceptSelfSigned": "קבל אישורים בחתימה עצמית",
+    "acceptSelfSignedHint": "הפעל עבור גשרי דואר מקומיים כמו ProtonMail Bridge",
+    "smtpServerLabel": "שרת SMTP",
+    "smtpServerPlaceholder": "smtp.example.com",
+    "useSamePassword": "השתמש באותה סיסמה כמו IMAP",
+    "smtpPasswordLabel": "סיסמת SMTP",
+    "smtpPasswordPlaceholder": "סיסמת SMTP",
+    "testIntro": "בדוק את הגדרות החיבור שלך לפני הוספת החשבון.",
+    "imapConnection": "חיבור IMAP",
+    "smtpConnection": "חיבור SMTP",
+    "testingConnection": "בודק...",
+    "testConnection": "בדיקת חיבור",
+    "retestConnection": "בדיקת חיבור מחדש",
+    "adding": "מוסיף...",
+    "addAccount": "הוספת חשבון"
+  }
+}

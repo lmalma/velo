@@ -1,0 +1,93 @@
+{
+  "addressInput": {
+    "placeholder": "הוספת נמענים..."
+  },
+  "ai": {
+    "title": "סיוע AI",
+    "promptReplyPlaceholder": "הנחיות לתשובה (אופציונלי)...",
+    "promptComposePlaceholder": "תארו מה לכתוב...",
+    "generateReply": "צור תשובה",
+    "generate": "צור",
+    "transform": "המרה:",
+    "improve": "שיפור",
+    "shorter": "קצר יותר",
+    "formal": "רשמי",
+    "generationFailed": "יצירת ה-AI נכשלה",
+    "transformFailed": "המרת ה-AI נכשלה"
+  },
+  "attachments": {
+    "attach": "צירוף",
+    "attachFiles": "צירוף קבצים",
+    "total": "{{size}} בסך הכול"
+  },
+  "header": {
+    "modeReply": "תשובה",
+    "modeReplyAll": "תשובה לכולם",
+    "modeForward": "העברה",
+    "modeNew": "הודעה חדשה",
+    "collapse": "כיווץ",
+    "expand": "הרחבה",
+    "openInNewWindow": "פתיחה בחלון חדש"
+  },
+  "fields": {
+    "to": "אל",
+    "cc": "עותק",
+    "bcc": "עותק מוסתר",
+    "from": "מאת",
+    "ccBcc": "עותק / עותק מוסתר",
+    "subjectLabel": "נושא",
+    "subjectPlaceholder": "נושא"
+  },
+  "editor": {
+    "placeholder": "כתבו את ההודעה שלכם...",
+    "dropFiles": "גררו קבצים כדי לצרף",
+    "bold": "מודגש (Ctrl+B)",
+    "italic": "נטוי (Ctrl+I)",
+    "underline": "קו תחתי (Ctrl+U)",
+    "strikethrough": "קו חוצה",
+    "bulletList": "• רשימה",
+    "orderedList": "1. רשימה",
+    "quote": "ציטוט",
+    "code": "< > קוד",
+    "rule": "— קו",
+    "link": "קישור",
+    "image": "תמונה",
+    "insertImage": "הוספת תמונה",
+    "aiAssist": "סיוע AI",
+    "ai": "AI",
+    "undo": "ביטול",
+    "redo": "ביצוע מחדש",
+    "insertLinkTitle": "הוספת קישור",
+    "urlLabel": "כתובת",
+    "urlPlaceholder": "https://...",
+    "insert": "הוספה"
+  },
+  "footer": {
+    "saving": "שומר...",
+    "draftSaved": "הטיוטה נשמרה",
+    "noAccount": "אין חשבון",
+    "discard": "מחיקה",
+    "send": "שליחה",
+    "scheduleSend": "תזמון שליחה"
+  },
+  "popout": {
+    "newMessage": "הודעה חדשה"
+  },
+  "schedule": {
+    "title": "תזמון שליחה",
+    "submit": "תזמון",
+    "tomorrowMorning": "מחר בבוקר",
+    "tomorrowAfternoon": "מחר אחר הצהריים",
+    "mondayMorning": "יום שני בבוקר"
+  },
+  "signature": {
+    "none": "ללא חתימה"
+  },
+  "templates": {
+    "label": "תבניות"
+  },
+  "undoSend": {
+    "sending": "שולח דוא\"ל...",
+    "undo": "ביטול"
+  }
+}

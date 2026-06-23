@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { DateTimePickerDialog } from "@/components/ui/DateTimePickerDialog";
 
 interface FollowUpDialogProps {
@@ -6,7 +8,7 @@ interface FollowUpDialogProps {
   onClose: () => void;
 }
 
-function getFollowUpPresets(): { label: string; timestamp: number }[] {
+function getFollowUpPresets(t: TFunction): { label: string; timestamp: number }[] {
   const now = new Date();
 
   // In 1 day
@@ -30,24 +32,25 @@ function getFollowUpPresets(): { label: string; timestamp: number }[] {
   oneWeek.setHours(9, 0, 0, 0);
 
   return [
-    { label: "In 1 day", timestamp: Math.floor(oneDay.getTime() / 1000) },
-    { label: "In 2 days", timestamp: Math.floor(twoDays.getTime() / 1000) },
-    { label: "In 3 days", timestamp: Math.floor(threeDays.getTime() / 1000) },
-    { label: "In 1 week", timestamp: Math.floor(oneWeek.getTime() / 1000) },
+    { label: t("email:followUp.in1Day"), timestamp: Math.floor(oneDay.getTime() / 1000) },
+    { label: t("email:followUp.in2Days"), timestamp: Math.floor(twoDays.getTime() / 1000) },
+    { label: t("email:followUp.in3Days"), timestamp: Math.floor(threeDays.getTime() / 1000) },
+    { label: t("email:followUp.in1Week"), timestamp: Math.floor(oneWeek.getTime() / 1000) },
   ];
 }
 
 export function FollowUpDialog({ isOpen = true, onSetReminder, onClose }: FollowUpDialogProps) {
-  const presets = getFollowUpPresets();
+  const { t } = useTranslation();
+  const presets = getFollowUpPresets(t);
 
   return (
     <DateTimePickerDialog
       isOpen={isOpen}
       onClose={onClose}
-      title="Remind me if no reply..."
+      title={t("email:followUp.title")}
       presets={presets}
       onSelect={onSetReminder}
-      submitLabel="Set reminder"
+      submitLabel={t("email:followUp.submitLabel")}
     />
   );
 }

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { DateTimePickerDialog } from "@/components/ui/DateTimePickerDialog";
 
 interface SnoozeDialogProps {
@@ -6,7 +8,7 @@ interface SnoozeDialogProps {
   onClose: () => void;
 }
 
-function getSnoozePresets(): { label: string; timestamp: number }[] {
+function getSnoozePresets(t: TFunction): { label: string; timestamp: number }[] {
   const now = new Date();
   const today = new Date(now);
 
@@ -37,24 +39,25 @@ function getSnoozePresets(): { label: string; timestamp: number }[] {
   nextWeek.setHours(9, 0, 0, 0);
 
   return [
-    { label: "Later Today", timestamp: Math.floor(laterToday.getTime() / 1000) },
-    { label: "Tomorrow", timestamp: Math.floor(tomorrow.getTime() / 1000) },
-    { label: "This Weekend", timestamp: Math.floor(weekend.getTime() / 1000) },
-    { label: "Next Week", timestamp: Math.floor(nextWeek.getTime() / 1000) },
+    { label: t("email:snooze.laterToday"), timestamp: Math.floor(laterToday.getTime() / 1000) },
+    { label: t("email:snooze.tomorrow"), timestamp: Math.floor(tomorrow.getTime() / 1000) },
+    { label: t("email:snooze.thisWeekend"), timestamp: Math.floor(weekend.getTime() / 1000) },
+    { label: t("email:snooze.nextWeek"), timestamp: Math.floor(nextWeek.getTime() / 1000) },
   ];
 }
 
 export function SnoozeDialog({ isOpen = true, onSnooze, onClose }: SnoozeDialogProps) {
-  const presets = getSnoozePresets();
+  const { t } = useTranslation();
+  const presets = getSnoozePresets(t);
 
   return (
     <DateTimePickerDialog
       isOpen={isOpen}
       onClose={onClose}
-      title="Snooze until..."
+      title={t("email:snooze.title")}
       presets={presets}
       onSelect={onSnooze}
-      submitLabel="Snooze"
+      submitLabel={t("email:snooze.submitLabel")}
     />
   );
 }

@@ -1,0 +1,202 @@
+{
+  "actionBar": {
+    "noReply": "This sender does not accept replies",
+    "replyAllShortcut": "Reply All (r)",
+    "replyShortcut": "Reply (r)",
+    "replyAltShortcut": "Reply (a)",
+    "replyAllAltShortcut": "Reply All (a)",
+    "forwardShortcut": "Forward (f)",
+    "archiveShortcut": "Archive (e)",
+    "deleteShortcut": "Delete (#)",
+    "markUnread": "Mark unread",
+    "markRead": "Mark read",
+    "unstarShortcut": "Unstar (s)",
+    "starShortcut": "Star (s)",
+    "snoozeShortcut": "Snooze (h)",
+    "notSpamShortcut": "Not Spam (!)",
+    "reportSpamShortcut": "Report Spam (!)",
+    "moveToFolderShortcut": "Move to folder (v)",
+    "unpinShortcut": "Unpin (p)",
+    "pinShortcut": "Pin (p)",
+    "unmuteShortcut": "Unmute (m)",
+    "muteShortcut": "Mute (m)",
+    "cancelFollowUp": "Cancel follow-up reminder",
+    "remindIfNoReply": "Remind me if no reply",
+    "unsubscribing": "Unsubscribing...",
+    "unsubscribed": "Unsubscribed",
+    "unsubscribeShortcut": "Unsubscribe (u)",
+    "print": "Print",
+    "exportEml": "Export as .eml",
+    "openInNewWindow": "Open in new window",
+    "hideTaskPanel": "Hide task panel",
+    "showTaskPanel": "Show task panel",
+    "hideContactSidebar": "Hide contact sidebar",
+    "showContactSidebar": "Show contact sidebar"
+  },
+  "attachments": {
+    "count_one": "{{count}} attachment",
+    "count_other": "{{count}} attachments",
+    "unnamed": "Unnamed",
+    "attachment": "Attachment",
+    "saving": "Saving...",
+    "download": "Download",
+    "loadingPreview": "Loading preview...",
+    "failedToLoadPreview": "Failed to load preview",
+    "pdfPreview": "PDF preview",
+    "previewNotAvailable": "Preview not available for this file type",
+    "unknownType": "Unknown type",
+    "failedToLoadText": "Failed to load text",
+    "loading": "Loading...",
+    "documentPdf": "Document.pdf",
+    "image": "Image"
+  },
+  "auth": {
+    "passed": "Authentication passed",
+    "warning": "Authentication warning",
+    "failed": "Authentication failed",
+    "unknown": "Authentication unknown"
+  },
+  "authWarning": {
+    "title": "Authentication failed",
+    "description": "This message from {{sender}} failed email authentication checks (SPF/DKIM/DMARC). Be cautious with any links or attachments.",
+    "thisSender": "this sender",
+    "dismiss": "Dismiss warning"
+  },
+  "contactSidebar": {
+    "close": "Close contact sidebar",
+    "saveName": "Save name",
+    "sendEmail": "Send email",
+    "copied": "Copied!",
+    "copyEmail": "Copy email",
+    "removeVip": "Remove VIP",
+    "markVip": "Mark as VIP",
+    "added": "Added!",
+    "addToContacts": "Add to Contacts",
+    "editName": "Edit name",
+    "emailCount": "{{count}} emails",
+    "firstEmail": "First email: {{date}}",
+    "lastEmail": "Last email: {{date}}",
+    "notes": "Notes",
+    "addNote": "Add a note...",
+    "sharedFiles": "Shared Files",
+    "othersAtDomain": "Others at @{{domain}}",
+    "recentConversations": "Recent Conversations",
+    "noSubject": "(No subject)"
+  },
+  "followUp": {
+    "title": "Remind me if no reply...",
+    "submitLabel": "Set reminder",
+    "in1Day": "In 1 day",
+    "in2Days": "In 2 days",
+    "in3Days": "In 3 days",
+    "in1Week": "In 1 week"
+  },
+  "inlineReply": {
+    "placeholder": "Write your reply...",
+    "noReply": "This sender does not accept replies",
+    "reply": "Reply",
+    "replyAll": "Reply All",
+    "forward": "Forward",
+    "to": "to {{recipients}}",
+    "cancel": "Cancel",
+    "generatingDraft": "Generating draft...",
+    "expandToComposer": "Expand to full composer",
+    "expand": "Expand",
+    "regenerateDraft": "Regenerate AI draft",
+    "regenerate": "Regenerate",
+    "clearDraft": "Clear AI draft",
+    "clear": "Clear"
+  },
+  "linkConfirm": {
+    "highRisk": "High Risk Link",
+    "suspicious": "Suspicious Link",
+    "fullUrl": "Full URL",
+    "linkText": "Link text",
+    "issuesDetected": "Issues detected ({{count}})",
+    "points": "({{score}}pts)",
+    "goBack": "Go Back",
+    "openAnyway": "Open Anyway"
+  },
+  "messageItem": {
+    "unknown": "Unknown",
+    "to": "To: {{recipients}}",
+    "loading": "Loading...",
+    "unsubscribing": "Unsubscribing...",
+    "unsubscribed": "Unsubscribed",
+    "unsubscribeFailed": "Unsubscribe failed — click to retry",
+    "unsubscribe": "Unsubscribe"
+  },
+  "moveToFolder": {
+    "placeholder": "Move to...",
+    "noMatches": "No matching folders or labels",
+    "system": "System",
+    "navigate": "navigate",
+    "select": "select",
+    "close": "close"
+  },
+  "phishing": {
+    "highRiskLinks": "High risk links detected",
+    "suspiciousLinks": "Suspicious links detected",
+    "linkCount_one": "1 suspicious link found",
+    "linkCount_other": "{{count}} suspicious links found",
+    "caution": " in this message. Be cautious before clicking any links.",
+    "trustSender": "Trust this sender"
+  },
+  "rawMessage": {
+    "title": "Message Source",
+    "copyToClipboard": "Copy to clipboard",
+    "copied": "Copied",
+    "copy": "Copy",
+    "loading": "Loading message source...",
+    "failedToLoad": "Failed to load message source: {{error}}"
+  },
+  "smartReply": {
+    "quickReplies": "Quick Replies",
+    "refresh": "Refresh suggestions",
+    "generating": "Generating suggestions..."
+  },
+  "snooze": {
+    "title": "Snooze until...",
+    "submitLabel": "Snooze",
+    "laterToday": "Later Today",
+    "tomorrow": "Tomorrow",
+    "thisWeekend": "This Weekend",
+    "nextWeek": "Next Week"
+  },
+  "threadCard": {
+    "unread": "Unread ",
+    "unknown": "Unknown",
+    "ariaLabel": "{{unread}}email from {{sender}}: {{subject}}",
+    "noSubject": "(No subject)",
+    "followUpSet": "Follow-up reminder set",
+    "muted": "Muted",
+    "pinned": "Pinned",
+    "hasAttachments": "Has attachments",
+    "starred": "Starred"
+  },
+  "threadSummary": {
+    "title": "AI Summary",
+    "refresh": "Refresh summary",
+    "generating": "Generating summary..."
+  },
+  "emailRenderer": {
+    "imagesHidden": "Images hidden to protect your privacy.",
+    "loadImages": "Load images",
+    "alwaysLoad": "Always load from sender",
+    "emailContent": "Email content"
+  },
+  "threadView": {
+    "thread": "Thread",
+    "noSubject": "(No subject)",
+    "muted": "Muted",
+    "messageCount_one": "{{count}} message in this thread",
+    "messageCount_other": "{{count}} messages in this thread",
+    "print": {
+      "from": "From:",
+      "to": "To:",
+      "date": "Date:",
+      "email": "Email",
+      "noSubject": "(No subject)"
+    }
+  }
+}

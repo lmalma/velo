@@ -1,0 +1,90 @@
+{
+  "list": {
+    "smartFolderFallback": "Smart Folder",
+    "inboxCategory": "Inbox — {{category}}",
+    "conversationCount_one": "{{count}} conversation",
+    "conversationCount_other": "{{count}} conversations",
+    "filter": {
+      "all": "All",
+      "unread": "Unread",
+      "read": "Read"
+    },
+    "selectedCount": "{{count}} selected",
+    "archiveSelected": "Archive selected",
+    "deleteSelected": "Delete selected",
+    "clearSelection": "Clear selection",
+    "otherEmails": "Other emails",
+    "loadingMore": "Loading more...",
+    "allLoaded": "All conversations loaded"
+  },
+  "empty": {
+    "noResultsTitle": "No results found",
+    "noResultsSubtitle": "Try a different search term",
+    "filteredTitle": "No {{filter}} emails",
+    "filteredSubtitle": "Try changing the filter",
+    "noAccountTitle": "No account connected",
+    "noAccountSubtitle": "Add a Gmail account to get started",
+    "category": {
+      "primaryTitle": "Primary is clear",
+      "primarySubtitle": "No important conversations",
+      "updatesTitle": "No updates",
+      "updatesSubtitle": "Notifications and transactional emails appear here",
+      "promotionsTitle": "No promotions",
+      "promotionsSubtitle": "Marketing and promotional emails appear here",
+      "socialTitle": "No social emails",
+      "socialSubtitle": "Social network notifications appear here",
+      "newslettersTitle": "No newsletters",
+      "newslettersSubtitle": "Newsletters and subscriptions appear here"
+    },
+    "inboxTitle": "You're all caught up",
+    "inboxSubtitle": "No new conversations",
+    "starredTitle": "No starred conversations",
+    "starredSubtitle": "Star emails to find them here",
+    "snoozedTitle": "No snoozed emails",
+    "snoozedSubtitle": "Snoozed emails will appear here",
+    "sentTitle": "No sent messages",
+    "draftsTitle": "No drafts",
+    "trashTitle": "Trash is empty",
+    "spamTitle": "No spam",
+    "spamSubtitle": "Looking good!",
+    "allTitle": "No emails yet",
+    "smartFolderTitle": "No matching emails",
+    "smartFolderSubtitle": "Try adjusting the smart folder query",
+    "labelTitle": "Nothing here",
+    "labelSubtitle": "No conversations with this label"
+  },
+  "readingPane": {
+    "title": "Velo",
+    "subtitle": "Select an email to read"
+  },
+  "sidebar": {
+    "smartFolders": "Smart Folders",
+    "labels": "Labels",
+    "compose": "Compose",
+    "addSmartFolder": "Add smart folder",
+    "addLabel": "Add label",
+    "editLabel": "Edit label",
+    "showLess": "Show less",
+    "moreCount": "{{count}} more",
+    "switchToUnified": "Switch to unified inbox",
+    "switchToSplit": "Switch to split inbox",
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar",
+    "newSmartFolderTitle": "New Smart Folder",
+    "nameLabel": "Name",
+    "namePlaceholder": "e.g. Unread from boss",
+    "queryLabel": "Search query",
+    "queryPlaceholder": "e.g. is:unread from:boss",
+    "pendingChanges_one": "{{count}} pending change",
+    "pendingChanges_other": "{{count}} pending changes"
+  },
+  "nav": {
+    "smartFolders": "Smart Folders"
+  },
+  "titleBar": {
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "restore": "Restore",
+    "close": "Close"
+  }
+}

@@ -1,4 +1,5 @@
 import { useRef, useCallback, useLayoutEffect, useMemo, useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { ImageOff } from "lucide-react";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { stripRemoteImages, hasBlockedImages } from "@/utils/imageBlocker";
@@ -28,6 +29,7 @@ export function EmailRenderer({
   messageId,
   inlineAttachments,
 }: EmailRendererProps) {
+  const { t } = useTranslation();
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const observerRef = useRef<ResizeObserver | null>(null);
   const rafRef = useRef<number>(0);
@@ -137,6 +139,7 @@ export function EmailRenderer({
     body {
       margin: 0;
       padding: 16px;
+      text-align: start;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       font-size: 14px;
       line-height: 1.6;
@@ -158,7 +161,7 @@ export function EmailRenderer({
     table { max-width: 100%; }
   </style>
 </head>
-<body>${bodyHtml}</body>
+<body dir="auto">${bodyHtml}</body>
 </html>`);
     doc.close();
 
@@ -217,20 +220,20 @@ export function EmailRenderer({
         <div className="flex items-center gap-2 px-3 py-2 mb-2 text-xs bg-bg-tertiary rounded-md border border-border-secondary">
           <ImageOff size={14} className="text-text-tertiary shrink-0" />
           <span className="text-text-secondary">
-            Images hidden to protect your privacy.
+            {t("email:emailRenderer.imagesHidden")}
           </span>
           <button
             onClick={handleLoadImages}
             className="text-accent hover:text-accent-hover font-medium"
           >
-            Load images
+            {t("email:emailRenderer.loadImages")}
           </button>
           {senderAddress && accountId && (
             <button
               onClick={handleAlwaysLoad}
               className="text-accent hover:text-accent-hover font-medium"
             >
-              Always load from sender
+              {t("email:emailRenderer.alwaysLoad")}
             </button>
           )}
         </div>
@@ -240,7 +243,7 @@ export function EmailRenderer({
         sandbox="allow-same-origin"
         className={`w-full border-0 ${isDark && !isPlainText ? "rounded-md" : ""}`}
         style={{ overflow: "hidden" }}
-        title="Email content"
+        title={t("email:emailRenderer.emailContent")}
       />
     </div>
   );

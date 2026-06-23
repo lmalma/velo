@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { DateTimePickerDialog } from "@/components/ui/DateTimePickerDialog";
 
 interface ScheduleSendDialogProps {
@@ -5,7 +7,7 @@ interface ScheduleSendDialogProps {
   onClose: () => void;
 }
 
-function getSchedulePresets(): { label: string; detail: string; timestamp: number }[] {
+function getSchedulePresets(t: TFunction): { label: string; detail: string; timestamp: number }[] {
   const now = new Date();
   const today = new Date(now);
 
@@ -28,17 +30,17 @@ function getSchedulePresets(): { label: string; detail: string; timestamp: numbe
 
   return [
     {
-      label: "Tomorrow morning",
+      label: t("composer:schedule.tomorrowMorning"),
       detail: tomorrowMorning.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) + " 9:00 AM",
       timestamp: Math.floor(tomorrowMorning.getTime() / 1000),
     },
     {
-      label: "Tomorrow afternoon",
+      label: t("composer:schedule.tomorrowAfternoon"),
       detail: tomorrowAfternoon.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) + " 1:00 PM",
       timestamp: Math.floor(tomorrowAfternoon.getTime() / 1000),
     },
     {
-      label: "Monday morning",
+      label: t("composer:schedule.mondayMorning"),
       detail: monday.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) + " 9:00 AM",
       timestamp: Math.floor(monday.getTime() / 1000),
     },
@@ -46,16 +48,17 @@ function getSchedulePresets(): { label: string; detail: string; timestamp: numbe
 }
 
 export function ScheduleSendDialog({ onSchedule, onClose }: ScheduleSendDialogProps) {
-  const presets = getSchedulePresets();
+  const { t } = useTranslation();
+  const presets = getSchedulePresets(t);
 
   return (
     <DateTimePickerDialog
       isOpen={true}
       onClose={onClose}
-      title="Schedule send"
+      title={t("composer:schedule.title")}
       presets={presets}
       onSelect={onSchedule}
-      submitLabel="Schedule"
+      submitLabel={t("composer:schedule.submit")}
       zIndex="z-[60]"
     />
   );
