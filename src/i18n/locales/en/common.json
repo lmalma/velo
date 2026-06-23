@@ -1,0 +1,70 @@
+{
+  "app": {
+    "name": "Velo"
+  },
+  "nav": {
+    "inbox": "Inbox",
+    "starred": "Starred",
+    "snoozed": "Snoozed",
+    "sent": "Sent",
+    "drafts": "Drafts",
+    "spam": "Spam",
+    "trash": "Trash",
+    "archive": "Archive",
+    "important": "Important",
+    "allMail": "All Mail",
+    "tasks": "Tasks",
+    "attachments": "Attachments",
+    "calendar": "Calendar",
+    "settings": "Settings",
+    "help": "Help",
+    "labels": "Labels",
+    "primary": "Primary",
+    "updates": "Updates",
+    "promotions": "Promotions",
+    "social": "Social",
+    "newsletters": "Newsletters"
+  },
+  "actions": {
+    "compose": "Compose",
+    "reply": "Reply",
+    "replyAll": "Reply all",
+    "forward": "Forward",
+    "archive": "Archive",
+    "delete": "Delete",
+    "trash": "Trash",
+    "star": "Star",
+    "unstar": "Unstar",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "markRead": "Mark as read",
+    "markUnread": "Mark as unread",
+    "snooze": "Snooze",
+    "unsubscribe": "Unsubscribe",
+    "send": "Send",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "search": "Search",
+    "selectAll": "Select all",
+    "moveTo": "Move to",
+    "reportSpam": "Report spam",
+    "notSpam": "Not spam",
+    "retry": "Retry",
+    "undo": "Undo"
+  },
+  "state": {
+    "loading": "Loading…",
+    "syncing": "Syncing…",
+    "offline": "You are offline",
+    "noResults": "No results",
+    "empty": "Nothing here"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "he": "Hebrew"
+  }
+}

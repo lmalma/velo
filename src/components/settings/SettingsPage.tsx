@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { useParams } from "@tanstack/react-router";
 import { useUIStore } from "@/stores/uiStore";
 import { navigateToLabel, navigateToSettings } from "@/router/navigate";
@@ -76,8 +77,11 @@ const tabs: { id: SettingsTab; label: string; icon: LucideIcon }[] = [
 ];
 
 export function SettingsPage() {
+  const { t } = useTranslation();
   const theme = useUIStore((s) => s.theme);
   const setTheme = useUIStore((s) => s.setTheme);
+  const language = useUIStore((s) => s.language);
+  const setLanguage = useUIStore((s) => s.setLanguage);
   const readingPanePosition = useUIStore((s) => s.readingPanePosition);
   const setReadingPanePosition = useUIStore((s) => s.setReadingPanePosition);
   const emailDensity = useUIStore((s) => s.emailDensity);
@@ -422,6 +426,16 @@ export function SettingsPage() {
                         <option value="system">System</option>
                         <option value="light">Light</option>
                         <option value="dark">Dark</option>
+                      </select>
+                    </SettingRow>
+                    <SettingRow label={t("common:language.label")}>
+                      <select
+                        value={language}
+                        onChange={(e) => setLanguage(e.target.value as "en" | "he")}
+                        className="w-48 bg-bg-tertiary text-text-primary text-sm px-3 py-1.5 rounded-md border border-border-primary focus:border-accent outline-none"
+                      >
+                        <option value="en">{t("common:language.en")}</option>
+                        <option value="he">{t("common:language.he")}</option>
                       </select>
                     </SettingRow>
                     <SettingRow label="Reading pane">

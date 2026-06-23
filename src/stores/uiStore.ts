@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { setSetting } from "@/services/db/settings";
 import type { ColorThemeId } from "@/constants/themes";
+import { setI18nLanguage, type AppLanguage } from "@/i18n";
 
 type Theme = "light" | "dark" | "system";
 type ReadingPanePosition = "right" | "bottom" | "hidden";
@@ -18,6 +19,7 @@ export interface SidebarNavItem {
 
 interface UIState {
   theme: Theme;
+  language: AppLanguage;
   sidebarCollapsed: boolean;
   contactSidebarVisible: boolean;
   readingPanePosition: ReadingPanePosition;
@@ -37,6 +39,7 @@ interface UIState {
   pendingOpsCount: number;
   isSyncingFolder: string | null;
   setTheme: (theme: Theme) => void;
+  setLanguage: (language: AppLanguage) => void;
   toggleSidebar: () => void;
   setSidebarCollapsed: (collapsed: boolean) => void;
   toggleContactSidebar: () => void;
@@ -63,6 +66,7 @@ interface UIState {
 
 export const useUIStore = create<UIState>((set) => ({
   theme: "system",
+  language: "en",
   sidebarCollapsed: false,
   contactSidebarVisible: true,
   readingPanePosition: "right",
@@ -83,6 +87,11 @@ export const useUIStore = create<UIState>((set) => ({
   isSyncingFolder: null,
 
   setTheme: (theme) => set({ theme }),
+  setLanguage: (language) => {
+    setSetting("language", language).catch(() => {});
+    setI18nLanguage(language).catch(() => {});
+    set({ language });
+  },
   toggleSidebar: () =>
     set((state) => {
       const collapsed = !state.sidebarCollapsed;

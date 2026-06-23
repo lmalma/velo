@@ -1,0 +1,70 @@
+{
+  "app": {
+    "name": "Velo"
+  },
+  "nav": {
+    "inbox": "דואר נכנס",
+    "starred": "מסומן בכוכב",
+    "snoozed": "נדחה",
+    "sent": "נשלח",
+    "drafts": "טיוטות",
+    "spam": "דואר זבל",
+    "trash": "אשפה",
+    "archive": "ארכיון",
+    "important": "חשוב",
+    "allMail": "כל הדואר",
+    "tasks": "משימות",
+    "attachments": "קבצים מצורפים",
+    "calendar": "יומן",
+    "settings": "הגדרות",
+    "help": "עזרה",
+    "labels": "תוויות",
+    "primary": "ראשי",
+    "updates": "עדכונים",
+    "promotions": "מבצעים",
+    "social": "רשתות חברתיות",
+    "newsletters": "ניוזלטרים"
+  },
+  "actions": {
+    "compose": "כתיבת הודעה",
+    "reply": "השב",
+    "replyAll": "השב לכולם",
+    "forward": "העבר",
+    "archive": "העבר לארכיון",
+    "delete": "מחק",
+    "trash": "העבר לאשפה",
+    "star": "סמן בכוכב",
+    "unstar": "בטל סימון כוכב",
+    "pin": "הצמד",
+    "unpin": "בטל הצמדה",
+    "mute": "השתק",
+    "unmute": "בטל השתקה",
+    "markRead": "סמן כנקרא",
+    "markUnread": "סמן כלא נקרא",
+    "snooze": "דחה",
+    "unsubscribe": "הסר מרשימת תפוצה",
+    "send": "שלח",
+    "save": "שמור",
+    "cancel": "ביטול",
+    "close": "סגור",
+    "search": "חיפוש",
+    "selectAll": "בחר הכל",
+    "moveTo": "העבר אל",
+    "reportSpam": "דווח כספאם",
+    "notSpam": "לא ספאם",
+    "retry": "נסה שוב",
+    "undo": "בטל"
+  },
+  "state": {
+    "loading": "טוען…",
+    "syncing": "מסנכרן…",
+    "offline": "אתה במצב לא מקוון",
+    "noResults": "אין תוצאות",
+    "empty": "אין כאן כלום"
+  },
+  "language": {
+    "label": "שפה",
+    "en": "אנגלית",
+    "he": "עברית"
+  }
+}

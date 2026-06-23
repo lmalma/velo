@@ -198,6 +198,12 @@ export default function App() {
           ui.setTheme(savedTheme);
         }
 
+        // Restore persisted UI language (also sets <html dir/lang> for RTL)
+        const savedLanguage = await getSetting("language");
+        if (savedLanguage === "en" || savedLanguage === "he") {
+          ui.setLanguage(savedLanguage);
+        }
+
         // Restore persisted sidebar state
         const savedSidebar = await getSetting("sidebar_collapsed");
         if (savedSidebar === "true") {
