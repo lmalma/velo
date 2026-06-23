@@ -775,6 +775,31 @@ const MIGRATIONS = [
     description: "Accept self-signed certificates for IMAP/SMTP",
     sql: `ALTER TABLE accounts ADD COLUMN accept_invalid_certs INTEGER DEFAULT 0;`,
   },
+  {
+    version: 24,
+    description: "Open-tracking plugin: sent tracking pixels and cached open events",
+    sql: `
+      CREATE TABLE IF NOT EXISTS tracking_pixels (
+        token TEXT PRIMARY KEY,
+        account_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+        thread_id TEXT,
+        recipients TEXT,
+        subject TEXT,
+        created_at INTEGER DEFAULT (unixepoch())
+      );
+      CREATE INDEX IF NOT EXISTS idx_tracking_pixels_thread ON tracking_pixels(thread_id);
+      CREATE TABLE IF NOT EXISTS tracking_opens (
+        id TEXT PRIMARY KEY,
+        token TEXT NOT NULL REFERENCES tracking_pixels(token) ON DELETE CASCADE,
+        opened_at INTEGER NOT NULL,
+        ip TEXT,
+        country TEXT,
+        city TEXT,
+        user_agent TEXT
+      );
+      CREATE INDEX IF NOT EXISTS idx_tracking_opens_token ON tracking_opens(token);
+    `,
+  },
 ];
 
 /**

@@ -54,6 +54,13 @@ import {
   isPluginEnabled,
   setPluginEnabled,
 } from "@/services/plugins/featureRegistry";
+import { OPEN_TRACKING_PLUGIN_ID } from "@/services/plugins/openTracking/plugin";
+import {
+  getTrackingBaseUrl,
+  setTrackingBaseUrl,
+  getTrackingApiKey,
+  setTrackingApiKey,
+} from "@/services/plugins/openTracking/config";
 import {
   getAliasesForAccount,
   setDefaultAlias,
@@ -2172,16 +2179,55 @@ function PluginsSection() {
         <p className="text-xs text-text-tertiary">No feature plugins available yet.</p>
       ) : (
         featurePlugins.map((p) => (
-          <ToggleRow
-            key={p.id}
-            label={p.name}
-            description={p.description}
-            checked={!!enabledMap[p.id]}
-            onToggle={() => toggle(p.id)}
-          />
+          <div key={p.id} className="space-y-2">
+            <ToggleRow
+              label={p.name}
+              description={p.description}
+              checked={!!enabledMap[p.id]}
+              onToggle={() => toggle(p.id)}
+            />
+            {p.id === OPEN_TRACKING_PLUGIN_ID && enabledMap[p.id] && <OpenTrackingConfig />}
+          </div>
         ))
       )}
     </Section>
+  );
+}
+
+function OpenTrackingConfig() {
+  const [baseUrl, setBaseUrl] = useState("");
+  const [apiKey, setApiKey] = useState("");
+
+  useEffect(() => {
+    getTrackingBaseUrl().then((v) => setBaseUrl(v ?? ""));
+    getTrackingApiKey().then((v) => setApiKey(v ?? ""));
+  }, []);
+
+  return (
+    <div className="ml-2 pl-3 border-l-2 border-border-secondary space-y-2">
+      <label className="block text-xs text-text-tertiary">
+        Tracker base URL (https)
+        <input
+          type="url"
+          value={baseUrl}
+          onChange={(e) => setBaseUrl(e.target.value)}
+          onBlur={() => setTrackingBaseUrl(baseUrl)}
+          placeholder="https://tracker.example.workers.dev"
+          className="mt-1 w-full bg-bg-tertiary text-text-primary text-sm px-3 py-1.5 rounded-md border border-border-primary focus:border-accent outline-none"
+        />
+      </label>
+      <label className="block text-xs text-text-tertiary">
+        API key (used to read open events)
+        <input
+          type="password"
+          value={apiKey}
+          onChange={(e) => setApiKey(e.target.value)}
+          onBlur={() => setTrackingApiKey(apiKey)}
+          placeholder="••••••••"
+          className="mt-1 w-full bg-bg-tertiary text-text-primary text-sm px-3 py-1.5 rounded-md border border-border-primary focus:border-accent outline-none"
+        />
+      </label>
+    </div>
   );
 }
 

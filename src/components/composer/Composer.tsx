@@ -20,6 +20,7 @@ import { useAccountStore } from "@/stores/accountStore";
 import { useUIStore } from "@/stores/uiStore";
 import { sendEmail, archiveThread, deleteDraft as deleteDraftAction } from "@/services/emailActions";
 import { buildRawEmail } from "@/utils/emailBuilder";
+import { runOutgoingHtmlTransforms } from "@/services/plugins/featureRegistry";
 import { upsertContact } from "@/services/db/contacts";
 import { getSetting } from "@/services/db/settings";
 import { insertScheduledEmail } from "@/services/db/scheduledEmails";
@@ -241,7 +242,13 @@ export function Composer() {
     sendingRef.current = true;
     stopAutoSave();
 
-    const html = getFullHtml();
+    // Let enabled plugins transform the outgoing HTML (e.g. open-tracking pixel).
+    const html = await runOutgoingHtmlTransforms({
+      html: getFullHtml(),
+      to: state.to,
+      subject: state.subject,
+      accountId: activeAccountId,
+    });
     const senderEmail = state.fromEmail ?? activeAccount.email;
     const raw = buildRawEmail({
       from: senderEmail,

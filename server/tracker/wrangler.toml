@@ -1,0 +1,13 @@
+name = "velo-tracker"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+# Create with: wrangler d1 create velo_tracker
+# then paste the returned database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "velo_tracker"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# API_KEY is a secret, not set here. Run:
+#   wrangler secret put API_KEY
